@@ -1,0 +1,339 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Tema Maung Pelindung — Light Mode (Ivory, Sand, Ink, Amber, Sage) */
+  --ink: #1c1b19;
+  --ivory: #faf7f0;
+  --sand: #efe7d8;
+  --amber: #c8892b;
+  --amber-soft: #e6b566;
+  --sage: #7c8f7a;
+
+  --bg-canvas: #faf7f0;
+  --bg-surface: #efe7d8;
+  --bg-elevated: #faf7f0;
+  --bg-muted: #e6dccb;
+  --border-subtle: #dfd4c0;
+  --border-strong: #c9bca5;
+
+  --text-primary: #1c1b19;
+  --text-secondary: #4c4841;
+  --text-muted: #6b665e;
+
+  --brand-primary: #c8892b;
+  --brand-primary-hover: #b67a21;
+  --brand-on-primary: #1c1b19;
+  --brand-soft: #f5ebd6;
+  --brand-ink: #855610;
+
+  --accent-warm: #c8892b;
+  --accent-warm-hover: #b67a21;
+  --accent-warm-soft: #f7eedb;
+
+  --sage-text: #3f523e;
+  --sage-soft: #e7ede6;
+
+  --danger: #a23b32;
+  --danger-text: #8f2d24;
+  --danger-soft: #f9ebe9;
+
+  --card-shadow: 0 2px 18px rgba(28, 27, 25, 0.045);
+  --card-shadow-hover: 0 10px 28px rgba(28, 27, 25, 0.08);
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.dark {
+  /* Tema Maung Pelindung — Dark Mode (Ink, Ivory, Amber, Sage) */
+  --bg-canvas: #1c1b19;
+  --bg-surface: #252320;
+  --bg-elevated: #1c1b19;
+  --bg-muted: #2e2b27;
+  --border-subtle: #3a3630;
+  --border-strong: #514b43;
+
+  --text-primary: #faf7f0;
+  --text-secondary: #d4cdc0;
+  --text-muted: #a69f93;
+
+  --brand-primary: #e6b566;
+  --brand-primary-hover: #d8a350;
+  --brand-on-primary: #1c1b19;
+  --brand-soft: #31291d;
+  --brand-ink: #e6b566;
+
+  --accent-warm: #e6b566;
+  --accent-warm-hover: #d8a350;
+  --accent-warm-soft: #31291d;
+
+  --sage-text: #a9bca7;
+  --sage-soft: #242b23;
+
+  --danger: #b43e35;
+  --danger-text: #f1a7a0;
+  --danger-soft: #33201e;
+
+  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
+  --card-shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.42);
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Official Typography Scale */
+.type-h1 {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 44px;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .type-h1 {
+    font-size: 56px;
+    line-height: 64px;
+  }
+}
+
+.type-h2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .type-h2 {
+    font-size: 40px;
+    line-height: 48px;
+  }
+}
+
+.type-h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 30px;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 768px) {
+  .type-h3 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
+
+.eyebrow-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+/* Container & Card Primitives */
+.site-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (min-width: 640px) {
+  .site-container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+.section-pad {
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+@media (min-width: 1024px) {
+  .section-pad {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+}
+
+.maung-card {
+  border-radius: 20px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  box-shadow: var(--card-shadow);
+}
+
+.maung-card-elevated {
+  border-radius: 20px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  box-shadow: var(--card-shadow);
+}
+
+.maung-card-hover {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.maung-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Clear Keyboard Focus Accessibility */
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* Gimmick Maung & Scroll Reveal Animations */
+@keyframes maungFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes maungStepSlide {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes maungBlink {
+  0%, 42%, 48%, 100% {
+    transform: scaleY(1);
+    opacity: 0.95;
+  }
+  45% {
+    transform: scaleY(0.14);
+    opacity: 0.55;
+  }
+}
+
+@keyframes maungEyesOpen {
+  0% {
+    transform: scaleY(0.12);
+    opacity: 0.35;
+  }
+  65% {
+    transform: scaleY(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes maungShimmer {
+  0% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0.55;
+  }
+}
+
+.maung-fade-up {
+  animation: maungFadeUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.maung-step-slide {
+  animation: maungStepSlide 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.maung-eye-blink {
+  transform-origin: center;
+  animation: maungBlink 3.4s ease-in-out infinite;
+}
+
+.maung-eye-open {
+  transform-origin: center;
+  animation: maungEyesOpen 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.maung-skeleton {
+  background-color: var(--bg-muted);
+  border-radius: 12px;
+  animation: maungShimmer 1.6s ease-in-out infinite;
+}
+
+.maung-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 480ms cubic-bezier(0.16, 1, 0.3, 1), transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.maung-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maung-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .maung-card-hover:hover {
+    transform: none !important;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

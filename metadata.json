@@ -1,0 +1,6 @@
+{
+  "name": "Unsend — Layanan BK SMA Negeri 1 Tasikmalaya",
+  "description": "Ruang aman daring untuk melapor secara anonim dan berkonsultasi dengan Bimbingan Konseling SMA Negeri 1 Tasikmalaya.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
